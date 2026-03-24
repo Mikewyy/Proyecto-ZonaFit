@@ -63,12 +63,10 @@ public class Cliente {
 
     @Override
     public String toString() {
-        return "Cliente{" +
-                "id=" + id +
-                ", nombre='" + nombre + '\'' +
-                ", apellido='" + apellido + '\'' +
-                ", membresia=" + membresia +
-                '}';
+        return "Id: " + id +
+                ", Nombre: '" + nombre + '\'' +
+                ", Apellido: '" + apellido + '\'' +
+                ", Membresia: " + membresia;
     }
 
     //Como estos clientes los añadiremos a una lista, se recomienda añadir
