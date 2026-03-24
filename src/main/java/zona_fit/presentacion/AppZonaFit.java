@@ -4,7 +4,6 @@ import zona_fit.datos.ClienteDAO;
 import zona_fit.datos.IClienteDAO;
 import zona_fit.dominio.Cliente;
 
-import java.sql.SQLOutput;
 import java.util.Scanner;
 
 public class AppZonaFit{
@@ -20,10 +19,7 @@ public class AppZonaFit{
         while (!salir){
             var opcion = mostrarMenu(consola);
             salir = ejecutrarOpciones(consola, opcion, clienteDAO);
-
-
         }
-
     }
 
     private static int mostrarMenu(Scanner consola){
@@ -76,20 +72,48 @@ public class AppZonaFit{
                     System.out.println("Cliente añadido exitosamente: " + cliente);
                 else
                     System.out.println("Error al añadir cliente: " + cliente);
+            }
 
+            case 4 -> {
+                System.out.println("*** Modificar Cliente ***");
+                System.out.print("Ingrese id del cliente a modificar: ");
+                var idCliente = Integer.parseInt(consola.nextLine());
+                System.out.print("Ingrese nuevo nombre: ");
+                var nombre = consola.nextLine();
+                System.out.print("Ingrese nuevo apellido: ");
+                var apellido = consola.nextLine();
+                System.out.print("Ingrese nueva membresia: ");
+                var membresia = Integer.parseInt(consola.nextLine());
+                Cliente cliente = new Cliente(idCliente,nombre,apellido,membresia);
+
+                var modificado = clienteDAO.modificarCliente(cliente);
+                if(modificado)
+                    System.out.println("Cliente modificado correctamente: " + cliente);
+                else
+                    System.out.println("Error al modificar cliente: " + cliente);
 
             }
+
+            case 5 -> {
+                System.out.println("*** Eliminar Cliente ***");
+                System.out.print("Ingrese id del cliente a eliminar: ");
+                var idCliente = Integer.parseInt(consola.nextLine());
+
+                Cliente cliente = new Cliente(idCliente);
+                var eliminado = clienteDAO.eliminarCliente(cliente);
+                if(eliminado)
+                    System.out.println("Cliente eliminado correctamente: " + cliente);
+                else
+                    System.out.println("Error al eliminar cliente: " + cliente);
+            }
+
+            case 6 -> {
+                System.out.println("Gracias por usar nuestra aplicacion :)");
+                salir = true;
+            }
+            default -> System.out.println("Opcion invalida: " + opcion);
         }
 
         return salir;
     }
-
-    private static void agregarCliente(Cliente cliente){
-
-
-
-
-    }
-
-
 }
