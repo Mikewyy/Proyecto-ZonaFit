@@ -1,7 +1,5 @@
 package zona_fit.datos;
 
-import com.mysql.cj.xdevapi.Client;
-import zona_fit.conexion.Conexion;
 import zona_fit.dominio.Cliente;
 
 import java.sql.*;
@@ -149,62 +147,6 @@ public class ClienteDAO implements IClienteDAO{
                 System.out.println("Error al cerrar conexion");
             }
         }
-
-
-
-
         return false;
     }
-
-    public static void main(String[] args) {
-        IClienteDAO clienteDao = new ClienteDAO();
-
-//        System.out.println("*** Buscar cliente por ID ***");
-//        Cliente cliente1 = new Cliente(4);//asignamos solamente la id 1
-//        var encontrado = clienteDao.buscarClientePorId(cliente1);//le proporcionamos la id
-//        if(encontrado)
-//            System.out.println("Cliente encontrado: " + cliente1);
-//        else
-//            System.out.println("Cliente no encontrado ID: " + cliente1.getId());
-
-
-//        System.out.println("*** Agregar Cliente ***");
-//        Cliente cliente2 = new Cliente("Thaiz","Gonzales",503);
-//        var agregar = clienteDao.agregarCliente(cliente2);
-//        if (agregar)
-//            System.out.println("Cliente añadido exitosamente: " + cliente2);
-//        else
-//            System.out.println("Error al agregar el cliente " + cliente2.getId());
-
-
-        System.out.println("*** Listar Clientes ***");
-        var clientes = clienteDao.listarCliente();
-        clientes.forEach(System.out::println);
-
-
-//        System.out.println("*** Modificar Cliente ***");
-//        Cliente cliente3 = new Cliente(2,"Pepe","Zambrano",430);
-//        var modificar = clienteDao.modificarCliente(cliente3);
-//        if (modificar)
-//            System.out.println("Cliente añadido exitosamente: " + cliente3);
-//        else
-//            System.out.println("Error al agregar el cliente " + cliente3.getId());
-
-
-        System.out.println("*** Eliminar Cliente ***");
-        Cliente cliente4 = new Cliente(7);
-        var eliminar = clienteDao.eliminarCliente(cliente4);
-        if(eliminar)
-            System.out.println("Se elimino correctamente el cliente: " + cliente4);
-        else
-            System.out.println("No se encontro el cliente, ID: " + cliente4.getId());
-
-
-
-
-    }
-
-
-
-
 }
